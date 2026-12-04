@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: birth-registry-config
+data:
+  POSTGRES_DB: birth_registry
+  POSTGRES_USER: birth_registry
