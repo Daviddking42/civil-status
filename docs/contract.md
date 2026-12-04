@@ -1,6 +1,7 @@
 # Birth Registry API contract
 
-The service listens on port `3000` by default and returns JSON for API responses.
+The FastAPI service listens on port `8000`. Interactive OpenAPI documentation
+is available at `/docs`.
 
 ## `POST /births`
 
@@ -24,7 +25,7 @@ Example request:
 }
 ```
 
-Returns `201 Created`, a `Location: /births/{id}` header, and the created record:
+Returns `201 Created` with the created record:
 
 ```json
 {
@@ -37,8 +38,8 @@ Returns `201 Created`, a `Location: /births/{id}` header, and the created record
 }
 ```
 
-Invalid JSON or field values return `400 Bad Request`. Request bodies larger than
-16 KiB return `413 Payload Too Large`.
+Invalid JSON or field values return `400 Bad Request`. Database errors return
+`503 Service Unavailable`.
 
 ## `GET /births/{id}`
 
@@ -53,5 +54,5 @@ used by the Kubernetes readiness and liveness probes.
 ## Database configuration
 
 The service uses PostgreSQL. `DB_NAME`, `DB_USER`, and `DB_PASSWORD` are required.
-`DB_HOST` defaults to `db-service`, and `DB_PORT` defaults to `5432`. On startup,
+`DB_HOST` defaults to `db-service`, and `DB_PORT` defaults to `5432`. At startup,
 the service creates the `births` table if it does not exist.
